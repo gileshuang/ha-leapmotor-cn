@@ -375,7 +375,7 @@ class LeapmotorMetricsCard extends LitElement {
           const devices = await callWS<any[]>({ type: "config/device_registry/list" });
           const found = Array.isArray(devices) ? devices.find((item: any) => item.id === deviceId) : null;
           const identifiers = Array.isArray(found?.identifiers) ? found.identifiers : [];
-          const leapmotor = identifiers.find((pair: any) => Array.isArray(pair) && pair[0] === "leapmotor");
+          const leapmotor = identifiers.find((pair: any) => Array.isArray(pair) && pair[0] === "leapmotor_cn");
           if (!vin && leapmotor?.[1]) vin = String(leapmotor[1]);
         } catch { /* 普通用户或旧版 HA 不允许读设备注册表时, 退回实体前缀 */ }
       }

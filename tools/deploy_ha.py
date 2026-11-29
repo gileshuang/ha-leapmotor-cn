@@ -1,4 +1,4 @@
-"""把 `custom_components/leapmotor/` 部署到一台 HA 主机(通过 SSH)。
+"""把 `custom_components/leapmotor_cn/` 部署到一台 HA 主机(通过 SSH)。
 
 凭据**不进仓库** —— 从环境变量读:
 
@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "custom_components" / "leapmotor"
+SRC = ROOT / "custom_components" / "leapmotor_cn"
 FILES = [
     "__init__.py", "api.py", "const.py", "coordinator.py", "entity.py",
     "config_flow.py", "lock.py", "climate.py", "switch.py", "number.py",
@@ -44,7 +44,7 @@ FILES = [
     "www/leapmotor-energy.js",
     "www/leapmotor-lastweek.js",
     "www/leapmotor-metrics.js",
-    # 车模图(按车型的官方外观图; 控制卡按设备 model 引用 /leapmotor-card/carimg/<车型>.png)
+    # 车模图(按车型的官方外观图; 控制卡按设备 model 引用 /leapmotor-cn-card/carimg/<车型>.png)
     "www/carimg/b10.png",
     "www/carimg/c01.png",
     "www/carimg/c10.png",
@@ -95,7 +95,7 @@ def main() -> int:
         rc = out.channel.recv_exit_status()
         return (out.read() + err.read()).decode("utf-8", "replace") + f"[rc={rc}]"
 
-    dst = posixpath.join(args.config_dir, "custom_components", "leapmotor")
+    dst = posixpath.join(args.config_dir, "custom_components", "leapmotor_cn")
 
     if args.verify:
         # 只读核验: 确认产物落到 HA 上、版本号对得上、界面风格代码在里面。

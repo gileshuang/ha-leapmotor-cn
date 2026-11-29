@@ -12,7 +12,7 @@ remains unchanged.
   "capabilities": {
     "charging_history": {
       "contract_version": 1,
-      "command": "leapmotor/charging/records/v1"
+      "command": "leapmotor_cn/charging/records/v1"
     }
   }
 }
@@ -26,7 +26,7 @@ Request:
 
 ```json
 {
-  "type": "leapmotor/charging/records/v1",
+  "type": "leapmotor_cn/charging/records/v1",
   "entry_id": "entry-id",
   "vin": "NORMALIZED-VIN",
   "from_ms": 1764547200000,

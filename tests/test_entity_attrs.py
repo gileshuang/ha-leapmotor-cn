@@ -9,7 +9,7 @@
 
 规则
 ----
-* 只检查 `custom_components/leapmotor/` 下的实体模块
+* 只检查 `custom_components/leapmotor_cn/` 下的实体模块
 * 读到 `self._x` 但整个文件里没有 `self._x = ...`(且不是 `_attr_` 前缀、
   也不在 HA 基类属性白名单里)→ 报错
 
@@ -21,7 +21,7 @@ import ast
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-PKG = ROOT / "custom_components" / "leapmotor"
+PKG = ROOT / "custom_components" / "leapmotor_cn"
 
 # HA 基类/框架提供的属性(不是我们赋值的), 以及本项目的基类属性
 INHERITED = {
@@ -112,7 +112,7 @@ def test_sensor_only_reads_fields_declared_on_trip():
     import ast as _ast
     import pathlib as _pathlib
 
-    root = _pathlib.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor"
+    root = _pathlib.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor_cn"
     trips_src = (root / "trips.py").read_text(encoding="utf-8")
     tree = _ast.parse(trips_src)
     fields: set[str] = set()

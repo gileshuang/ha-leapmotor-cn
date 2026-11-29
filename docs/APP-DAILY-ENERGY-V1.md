@@ -14,7 +14,7 @@ time zone:
   "capabilities": {
     "daily_energy": {
       "contract_version": 1,
-      "command": "leapmotor/energy/daily",
+      "command": "leapmotor_cn/energy/daily",
       "time_zone": "Asia/Hong_Kong"
     }
   }
@@ -29,7 +29,7 @@ coordinator do not advertise this capability.
 The request remains:
 
 ```json
-{"type":"leapmotor/energy/daily","days":7,"vin":"LP...","entry_id":"..."}
+{"type":"leapmotor_cn/energy/daily","days":7,"vin":"LP...","entry_id":"..."}
 ```
 
 For v1 responses, the handler reads `sync/v1/info` and the complete

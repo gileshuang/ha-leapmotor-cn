@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 import pytest
 from PIL import Image
 
-pkg=types.ModuleType('_tools_test');pkg.__path__=[str(Path(__file__).resolve().parents[1]/'custom_components/leapmotor')];sys.modules['_tools_test']=pkg
+pkg=types.ModuleType('_tools_test');pkg.__path__=[str(Path(__file__).resolve().parents[1]/'custom_components/leapmotor_cn')];sys.modules['_tools_test']=pkg
 mod=importlib.import_module('_tools_test.vehicle_tools')
 
 def test_schedule_parse_unknown_fails_closed_and_keeps_ids():

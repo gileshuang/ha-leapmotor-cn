@@ -363,7 +363,7 @@ class TripRecorder:
             self._store = store
         else:
             from homeassistant.helpers.storage import Store
-            self._store = Store(hass, STORE_VERSION, f"leapmotor_{vin}_trips")
+            self._store = Store(hass, STORE_VERSION, f"leapmotor_cn_{vin}_trips")
         # 轨迹存储上限(MB): 0 = 不限制。只清轨迹分片, 摘要永久保留(见 async_enforce_store_limit)。
         self.store_limit_mb = float(store_limit_mb or 0.0)
         # 分片存储: 可注入工厂(单测); 默认 HA Store; 无 hass 时退回内存替身
@@ -482,7 +482,7 @@ class TripRecorder:
     # 索引只放摘要; 每个有行程的月份一个分片文件。内存里常驻最近 TRACK_CACHE_MONTHS 个月
     # (当前月 + 最新行程所在月固定常驻), 其余按需读盘、LRU 淘汰。
     def _shard_key(self, month: str) -> str:
-        return f"leapmotor_{self.vin}_tracks_{month}"
+        return f"leapmotor_cn_{self.vin}_tracks_{month}"
 
     def _make_shard_store(self, month: str):
         """建一个分片存储对象(不登记到 _shard_stores)。"""
@@ -572,7 +572,7 @@ class TripRecorder:
         """迁移前把旧索引复制一份(只做一次; 失败不影响迁移)。"""
         if self.hass is None:
             return
-        src = self.hass.config.path(".storage", f"leapmotor_{self.vin}_trips")
+        src = self.hass.config.path(".storage", f"leapmotor_cn_{self.vin}_trips")
         dst = src + BACKUP_SUFFIX
 
         def _copy() -> bool:
@@ -1041,7 +1041,7 @@ class TripRecorder:
         tracks_bytes = sum(sizes.values())
         if self.hass is not None and self._shard_factory is None:
             index_bytes = await self._stat_bytes(
-                self.hass.config.path(".storage", f"leapmotor_{self.vin}_trips"))
+                self.hass.config.path(".storage", f"leapmotor_cn_{self.vin}_trips"))
         else:
             index_bytes = self._index_bytes_estimate()
         out = {

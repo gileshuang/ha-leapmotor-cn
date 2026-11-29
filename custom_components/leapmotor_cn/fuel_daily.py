@@ -8,7 +8,7 @@ class FuelDayRecorder:
     def __init__(self,hass,vin,timezone,*,store=None):
         if store is None:
             from homeassistant.helpers.storage import Store
-            store=Store(hass,1,f"leapmotor_{vin}_fuel_days")
+            store=Store(hass,1,f"leapmotor_cn_{vin}_fuel_days")
         self.store=store;self.timezone=timezone;self.days={};self.previous=None;self.seen=0
 
     async def async_load(self):

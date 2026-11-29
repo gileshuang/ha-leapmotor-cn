@@ -5,7 +5,7 @@
 这里把"不许出现什么"钉死, 并做静态守卫防止将来有人绕过脱敏模块。
 
 `diag_redact.py` 不 import HA, 所以可以像 `cardfiles.py` 那样按**顶层模块**直接
-导入(不触发 `custom_components/leapmotor/__init__.py`)。
+导入(不触发 `custom_components/leapmotor_cn/__init__.py`)。
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PKG = ROOT / "custom_components" / "leapmotor"
+PKG = ROOT / "custom_components" / "leapmotor_cn"
 sys.path.insert(0, str(PKG))
 
 from diag_redact import (ENTRY_DATA_ALLOWLIST, LOCATION_SIGNAL_IDS,  # noqa: E402

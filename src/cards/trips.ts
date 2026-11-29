@@ -1,7 +1,7 @@
 /*
  * 零跑行程浏览 —— 行程卡片 + 轨迹地图的 Lovelace 卡片。
  *
- * 数据来源(集成的 WebSocket 命令, 见 custom_components/leapmotor/ws_api.py):
+ * 数据来源(集成的 WebSocket 命令, 见 custom_components/leapmotor_cn/ws_api.py):
  *   * `leapmotor/trips/list`   —— 行程摘要列表 + 今日/近7天/近30天统计 + 正在记录的那段
  *   * `leapmotor/trips/track`  —— 单段行程的轨迹点(max_points: 0 = 全量, 坐标 WGS-84)
  *   * `leapmotor/trips/delete` —— 删除一段行程(需要管理员)
@@ -64,7 +64,7 @@
  *   不必改 yaml。旧写法 `satellite: true` 仍兼容(等价于 map_style: satellite)。
  *   详情页头部有导出按钮(CSV / XML / JSON)。
  *
- * 这个文件由集成自动注册为前端模块(见 custom_components/leapmotor/__init__.py),
+ * 这个文件由集成自动注册为前端模块(见 custom_components/leapmotor_cn/__init__.py),
  * 用户不需要把它拷到 www/ 或手配资源。
  *
  * ⚠️ 本文件是 Lit + TS 重构版, 行为与视觉须与原 leapmotor-trips.js **逐项等价**:

@@ -1,6 +1,6 @@
 """行程记录: 状态机 / 记账 / 轨迹 / 漏采补记 —— 纯逻辑离线测试。
 
-真车行为里最要紧的几条(见 custom_components/leapmotor/trips.py 的模块说明):
+真车行为里最要紧的几条(见 custom_components/leapmotor_cn/trips.py 的模块说明):
 挡位判行程、停车要连续确认、重复帧不算、里程优先总里程差分、短行程丢弃、
 失联后按里程跳变补记。这些都在这里钉住。
 """
@@ -14,7 +14,7 @@ import time
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "custom_components" / "leapmotor"))
+sys.path.insert(0, str(ROOT / "custom_components" / "leapmotor_cn"))
 sys.path.insert(0, str(ROOT / "poller"))
 
 import api_client  # noqa: E402
@@ -602,7 +602,7 @@ def test_real_fs_migration_backs_up_and_enforces_by_file_size(tmp_path):
     """HA 运行时路径: 迁移前备份旧索引; 上限判断按**真实文件大小**, 清理时删掉分片文件。"""
     storage = tmp_path / ".storage"
     storage.mkdir()
-    index_path = storage / "leapmotor_TESTVIN_trips"
+    index_path = storage / "leapmotor_cn_TESTVIN_trips"
     old = {
         "trips": [{"id": "legacy", "started_at": time.time() - 400 * 86400,
                    "ended_at": time.time() - 400 * 86400 + 600, "distance_km": 5.0,
@@ -613,17 +613,17 @@ def test_real_fs_migration_backs_up_and_enforces_by_file_size(tmp_path):
     hass = _FakeHass(str(tmp_path))
 
     def factory(month):
-        return _FileStore(storage / f"leapmotor_TESTVIN_tracks_{month}")
+        return _FileStore(storage / f"leapmotor_cn_TESTVIN_tracks_{month}")
 
     rec = TripRecorder(hass=hass, vin="TESTVIN", capacity_kwh=70.0,
                        poll_seconds_getter=lambda: 6, store=FakeStore(old),
                        shard_store_factory=factory)
     asyncio.run(rec.async_load())
     # 旧索引被备份(只此一次), 分片以真实文件落盘
-    bak = storage / "leapmotor_TESTVIN_trips.pre-shard.bak"
+    bak = storage / "leapmotor_cn_TESTVIN_trips.pre-shard.bak"
     assert bak.exists() and json.loads(bak.read_text(encoding="utf-8"))["trips"][0]["points"]
     month = month_key_of(time.time() - 400 * 86400)
-    shard_file = storage / f"leapmotor_TESTVIN_tracks_{month}"
+    shard_file = storage / f"leapmotor_cn_TESTVIN_tracks_{month}"
     assert shard_file.exists() and len(json.loads(shard_file.read_text(encoding="utf-8"))["tracks"]["legacy"]) == 2
     assert rec.get("legacy").point_count == 2
 

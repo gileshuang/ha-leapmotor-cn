@@ -12,7 +12,7 @@ import api_client
 def confirmation_runtime(monkeypatch):
     now = [1_800_000_000.0]
     monkeypatch.setattr(api_client.time, "time", lambda: now[0])
-    source = Path(__file__).resolve().parents[1] / "custom_components/leapmotor/coordinator.py"
+    source = Path(__file__).resolve().parents[1] / "custom_components/leapmotor_cn/coordinator.py"
     tree = ast.parse(source.read_text(encoding="utf-8"))
     original = next(node for node in tree.body
                     if isinstance(node, ast.ClassDef) and node.name == "LeapmotorCoordinator")

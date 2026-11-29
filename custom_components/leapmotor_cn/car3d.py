@@ -3,7 +3,7 @@
 素材 = **通用查看器包**(约 5 MB, 所有车型共用一份) + **本车模型包**(约 10 MB, 按车型+年份)。
 两者都由云端按 VIN 下发, 用户点击下载时装配一次, 落到
 `config/leapmotor-car3d/`, 之后完全本地复用(离线可用)。
-落盘目录同时挂到集成的静态路径 `/leapmotor-card/car3d/`, 卡片的 iframe 直接加载其中的
+落盘目录同时挂到集成的静态路径 `/leapmotor-cn-card/car3d/`, 卡片的 iframe 直接加载其中的
 包装页 `view.html`(逻辑见 `www/car3d/view.js`)负责初始化、取景、背景、车漆与车辆状态回显,
 云端素材保持原样。
 
@@ -93,7 +93,7 @@ def _domain() -> str:
 log = logging.getLogger(__name__)
 
 DIR_NAME = "leapmotor-car3d"          # config/ 下的落盘目录
-URL_DIR = "car3d"                     # 静态路径后缀: /leapmotor-card/car3d/
+URL_DIR = "car3d"                     # 静态路径后缀: /leapmotor-cn-card/car3d/
 ASSET_VERSION = 14                    # 包装页版本: 变了只重铺包装页, 模型不重下
 WRAPPER_FILES = ("view.html", "view.js", "textures/skybox_night_starry.jpg")
 MODEL_PARAM_FIELDS = ("carType", "year", "carTypeCode", "colorCode", "roofColor",
@@ -850,7 +850,7 @@ async def async_info(hass: HomeAssistant, coord: Any = None) -> dict:
     st["options"] = {k: opts.get(k) for k in ("car3d_color", "car3d_bg", "car3d_image")}
     relative = base.relative_to(root(hass)).as_posix()
     suffix = f"{relative}/" if relative != "." else ""
-    st["base_url"] = f"/leapmotor-card/{URL_DIR}/{suffix}view.html"
+    st["base_url"] = f"/leapmotor-cn-card/{URL_DIR}/{suffix}view.html"
     state = _state(hass, coord)
     st["state"] = state["state"]
     st["error"] = state["error"]

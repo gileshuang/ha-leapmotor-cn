@@ -3,7 +3,7 @@ import argparse,json,re,sys
 from pathlib import Path
 from urllib.request import urlopen
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"custom_components/leapmotor"))
+sys.path.insert(0,str(ROOT/"custom_components/leapmotor_cn"))
 from market_picture import fetch_market_picture
 
 def main():

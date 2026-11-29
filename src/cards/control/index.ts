@@ -15,7 +15,7 @@
  * 后端每个实体都带 `translation_key`(= 本文件里的那些键), 且 `unique_id = <VIN>_<键>`。
  * 卡片通过 WebSocket 命令 `config/entity_registry/list` + `config/device_registry/list`
  * 自己查(不用 HA 2026.8 才有的 hass.entities / hass.devices, 所以 2024.11+ 都能跑):
- *   1. 过滤 `platform === "leapmotor"` 的实体;
+ *   1. 过滤 `platform === "leapmotor_cn"` 的实体;
  *   2. 选设备: config.device(device_id / 该车任一 entity_id) → 否则只有一辆车就自动选,
  *      多辆就在卡片上列出候选让用户挑(或在配置里写死);
  *   3. 在该设备下建索引 `translation_key → entity_id`;
@@ -75,7 +75,7 @@
  *   compact: false                          # 紧凑模式(不显示车模上的胎压开关)
  *   tire_range: [2.3, 2.8]                  # 可选: 胎压正常区间(bar)
  *
- * 这个文件由集成自动注册为前端模块(见 custom_components/leapmotor/__init__.py),
+ * 这个文件由集成自动注册为前端模块(见 custom_components/leapmotor_cn/__init__.py),
  * 用户不需要把它拷到 www/ 或手配资源。
  */
 import { LitElement, html, nothing, render } from "lit";
@@ -317,7 +317,7 @@ class LeapmotorControlCard extends LitElement implements ControlCtx {
       const ents = (res[0] || []) as RegistryEntity[];
       const ids: string[] = [];
       for (const e of ents) {
-        if (e && e.platform === "leapmotor" && e.device_id && ids.indexOf(e.device_id) < 0) {
+        if (e && e.platform === "leapmotor_cn" && e.device_id && ids.indexOf(e.device_id) < 0) {
           ids.push(e.device_id);
         }
       }
@@ -466,7 +466,7 @@ class LeapmotorControlCard extends LitElement implements ControlCtx {
     if (reg) {
       const ents: RegistryEntity[] = [];
       for (const e of reg.entities) {
-        if (e && e.platform === "leapmotor" && e.entity_id && !e.disabled_by) ents.push(e);
+        if (e && e.platform === "leapmotor_cn" && e.entity_id && !e.disabled_by) ents.push(e);
       }
       if (ents.length) {
         const devName: Record<string, string> = {};
@@ -1441,7 +1441,7 @@ class LeapmotorControlCard extends LitElement implements ControlCtx {
   private _car3dUrl(): { url: string; key: string; radius: number } {
     const info = this._car3d;
     const p = (info && info.model_param) || {};
-    const base = String((info && info.base_url) || "/leapmotor-card/car3d/view.html");
+    const base = String((info && info.base_url) || "/leapmotor-cn-card/car3d/view.html");
     const q: string[] = [];
     q.push("v=" + String(info?.asset_version || 8));
     const car = String(p.carType || (info && info.car_type) || "");

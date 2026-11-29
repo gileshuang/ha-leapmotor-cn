@@ -19,7 +19,7 @@ from .api import (  # noqa: F401  对外转出, 供各平台引用
     new_device_id,
 )
 
-DOMAIN = "leapmotor"
+DOMAIN = "leapmotor_cn"
 
 CONF_PHONE = "phone"
 CONF_SMS_CODE = "sms_code"

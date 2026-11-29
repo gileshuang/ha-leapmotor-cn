@@ -4,7 +4,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from test_charging import MemoryStore,frame
 
-pkg=types.ModuleType("_fuel_test");pkg.__path__=[str(Path(__file__).resolve().parents[1]/"custom_components/leapmotor")]
+pkg=types.ModuleType("_fuel_test");pkg.__path__=[str(Path(__file__).resolve().parents[1]/"custom_components/leapmotor_cn")]
 sys.modules["_fuel_test"]=pkg
 FuelDayRecorder=importlib.import_module("_fuel_test.fuel_daily").FuelDayRecorder
 T=datetime(2026,10,14,23,59,30,tzinfo=ZoneInfo("Asia/Hong_Kong")).timestamp()

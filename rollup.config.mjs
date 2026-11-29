@@ -14,7 +14,7 @@ import { nodeResolve } from "@rollup/plugin-node-resolve";
 import typescript from "@rollup/plugin-typescript";
 import terser from "@rollup/plugin-terser";
 
-const OUT_DIR = "custom_components/leapmotor/www";
+const OUT_DIR = "custom_components/leapmotor_cn/www";
 
 // 入口名 = 产物文件名(leapmotor-<name>.js), 与 __init__.py 的 _CARDS 一一对应。
 const ENTRIES = {

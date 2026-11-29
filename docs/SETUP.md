@@ -25,10 +25,10 @@
 
 ## 1. 安装(自定义集成,推荐)
 
-把 `custom_components/leapmotor/` 放到 HA 的 `config/custom_components/` 下:
+把 `custom_components/leapmotor_cn/` 放到 HA 的 `config/custom_components/` 下:
 
-* **Samba**:把 `leapmotor` 整个目录拖进 `\\<HA地址>\config\custom_components\`
-* **SSH**:`scp -r custom_components/leapmotor root@<HA>:/config/custom_components/`
+* **Samba**:把 `leapmotor_cn` 整个目录拖进 `\\<HA地址>\config\custom_components\`
+* **SSH**:`scp -r custom_components/leapmotor_cn root@<HA>:/config/custom_components/`
 * **HACS**:把本仓库加为自定义仓库(类型选 Integration)后安装
 
 然后 **重启 HA** → 设置 → 设备与服务 → **添加集成** → 搜「零跑」。

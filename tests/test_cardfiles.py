@@ -9,12 +9,12 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "custom_components" / "leapmotor"))
+sys.path.insert(0, str(ROOT / "custom_components" / "leapmotor_cn"))
 
 from cardfiles import CARD_URL_STATIC, async_ensure_card_resource  # noqa: E402
 
-CONTROL_URL = "/leapmotor-card/leapmotor-control.js?v=1.9.77"
-LEGACY_URL = "/local/leapmotor-card/leapmotor-control.js?v=1.9.76"
+CONTROL_URL = "/leapmotor-cn-card/leapmotor-control.js?v=1.9.77"
+LEGACY_URL = "/local/leapmotor-cn-card/leapmotor-control.js?v=1.9.76"
 
 
 def _resources(*items):

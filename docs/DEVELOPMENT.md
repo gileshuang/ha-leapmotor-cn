@@ -48,7 +48,7 @@ token 落盘(`config_entries.async_update_entry(entry, data=...)`)。历史事�
 poller/
   api_client.py        ★ 唯一真源:登录/签名/车端交换/车况/车控/信号表(SIGNAL_IDS)
 
-custom_components/leapmotor/     ★ HA 自定义集成(用户实际安装的东西)
+custom_components/leapmotor_cn/     ★ HA 自定义集成(用户实际安装的东西)
   __init__.py          平台注册 + 自带前端卡片注册
   config_flow.py       手机号 + 短信验证码登录; 重新认证(reauth)流程
   coordinator.py       轮询、token 续期、会话失效判定、指令下发封装
@@ -63,7 +63,7 @@ src/                     ★ 前端卡片源码(Lit + TypeScript); 见下方第 
   lib/  cards/  entries/
 
 tools/
-  sync_api.py          poller/api_client.py → custom_components/leapmotor/api.py 同步
+  sync_api.py          poller/api_client.py → custom_components/leapmotor_cn/api.py 同步
   deploy_ha.py         通过 SSH 把集成推到你自己的 HA 并重启(凭据走环境变量)
   make_homekit_yaml.py 生成「只暴露车实体」的 HomeKit 桥 YAML(见 docs/homekit.md)
 
@@ -72,7 +72,7 @@ tools/
 tests/                 pytest; 覆盖签名/指令/解析/信号/会话判定/卡片构建同步等
 ```
 
-> 卡片的注册与 `?v=` 缓存刷新在 `custom_components/leapmotor/__init__.py` 的 `async_setup` 里;
+> 卡片的注册与 `?v=` 缓存刷新在 `custom_components/leapmotor_cn/__init__.py` 的 `async_setup` 里;
 > 六张卡片文件由该集成自动注册成全局 Lovelace 模块, 用户不需要 HACS 或手动加资源。
 > 改前端卡片代码请改 `src/`, 然后 `npm run build` 生成 `www/` 产物(见第 6 节)。
 
@@ -89,7 +89,7 @@ python -m pytest tests -q       # 全部用例
 
 1. 先确认信号存在:`LeapmotorClient.get_car_state()` 拿到 `CarState`,看 `raw` 里有没有目标信号号
 2. 在 `poller/api_client.py` 的 `SIGNAL_IDS` 里加一行 `"信号号": "字段名"`
-3. 在 `custom_components/leapmotor/sensor.py` 里写一个类,继承 `_Base`:
+3. 在 `custom_components/leapmotor_cn/sensor.py` 里写一个类,继承 `_Base`:
 
 ```python
 class LeapmotorSomething(_Base):
@@ -134,7 +134,7 @@ def my_action(self, vin: str = "", on: bool = True) -> dict:
   ```yaml
   logger:
     logs:
-      custom_components.leapmotor: debug
+      custom_components.leapmotor_cn: debug
   ```
 * **看原始响应**:`最近指令回执` 诊断传感器里存着最近一条指令的完整响应(含 `code`/`message`),
   排查"受理了但车不动"最直接;要更细就按上面的 `logger` 开 debug
@@ -199,7 +199,7 @@ node tools/card-smoke.mjs   # 冒烟测试: 用 jsdom 挂载产物, 验证注册
 
 **不要直接改 `www/*.js`** —— 那是构建产物, 会被下次 `npm run build` 覆盖。要改行为就改 `src/`。
 
-前端卡片源码位于 `src/cards/`，控制卡的模块拆分位于 `src/cards/control/`；改动后按仓库的卡片构建流程同步 `custom_components/leapmotor/www/` 中的发布产物。
+前端卡片源码位于 `src/cards/`，控制卡的模块拆分位于 `src/cards/control/`；改动后按仓库的卡片构建流程同步 `custom_components/leapmotor_cn/www/` 中的发布产物。
 
 卡片用高德瓦片,因为国内网络加载不出 OpenStreetMap 底图;车端经纬度**本身就是 GCJ-02**,
 与高德一致,**不要**再做坐标转换(转换反而会偏几百米)。详见 [dashboard.md](dashboard.md)。

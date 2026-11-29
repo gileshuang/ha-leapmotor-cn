@@ -14,9 +14,9 @@ import asyncio
 import logging
 # ⚠️ 必须用别名: 本包有 time.py(HA 的 time 平台)。首次 forward setup 导入平台模块后,
 # Python 会把子模块挂到**包对象**上 —— 那正是 __init__.py 的全局命名空间, 于是原先
-# `import time` 绑定的标准库 time 会被 `custom_components.leapmotor.time` 顶掉; 之后
+# `import time` 绑定的标准库 time 会被 `custom_components.leapmotor_cn.time` 顶掉; 之后
 # 本文件里任何 `time.time()` 都抛 `AttributeError: module
-# 'custom_components.leapmotor.time' has no attribute 'time'`。真机复现(issue #8):
+# 'custom_components.leapmotor_cn.time' has no attribute 'time'`。真机复现(issue #8):
 # 重载时 setup 在 `_sync_associate_live_record(..., time.time())` 处失败, 卸载时日志
 # 出现「同步采集卸载事实写入失败: AttributeError」。
 import time as _time
@@ -194,7 +194,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     archive = data.get(_SYNC_ARCHIVE_KEY)
     if archive is None:
         from .sync_archive import SyncArchive
-        archive = SyncArchive(hass.config.path(".storage", "leapmotor_sync_v1.sqlite"))
+        archive = SyncArchive(hass.config.path(".storage", "leapmotor_cn_sync_v1.sqlite"))
         data[_SYNC_ARCHIVE_KEY] = archive
         try:
             await hass.async_add_executor_job(archive.run, "open")

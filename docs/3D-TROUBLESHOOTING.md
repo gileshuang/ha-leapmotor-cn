@@ -22,7 +22,7 @@
 在“开发者工具 → 动作”调用：
 
 ```yaml
-action: leapmotor.collect_assets
+action: leapmotor_cn.collect_assets
 data:
   include_h5: false
 ```

@@ -245,7 +245,7 @@ def test_route_for_another_vehicle_is_never_used():
 
 
 def coordinator_runtime(cli):
-    source = Path(__file__).resolve().parents[1] / "custom_components/leapmotor/coordinator.py"
+    source = Path(__file__).resolve().parents[1] / "custom_components/leapmotor_cn/coordinator.py"
     tree = ast.parse(source.read_text(encoding="utf-8"))
     original = next(node for node in tree.body if isinstance(node, ast.ClassDef)
                     and node.name == "LeapmotorCoordinator")

@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "custom_components" / "leapmotor"))
+sys.path.insert(0, str(ROOT / "custom_components" / "leapmotor_cn"))
 
 from energy_daily import (  # noqa: E402
     compose_days_v1,
@@ -150,7 +150,7 @@ def test_v1_store_uses_new_storage_namespace_and_does_not_migrate_legacy_rows():
                 sys.modules.pop(name, None)
             else:
                 sys.modules[name] = module
-    assert created == {"version": 2, "key": "leapmotor_LP-TEST-VIN_daily_energy_v1"}
+    assert created == {"version": 2, "key": "leapmotor_cn_LP-TEST-VIN_daily_energy_v1"}
 
     legacy = DailyEnergyV1Store(None, "TESTVIN", FakeStore({
         "days": {"2026-10-01": {"driver": 1.0, "ac": None, "other": None,
@@ -277,7 +277,7 @@ def _extract(path, names, extra=None):
 
 
 def test_ws_vehicle_identity_requires_one_normalized_unique_vin():
-    path = ROOT / "custom_components" / "leapmotor" / "ws_api.py"
+    path = ROOT / "custom_components" / "leapmotor_cn" / "ws_api.py"
     namespace = _extract(path, {"_resolve_daily_archive_identity"})
     resolve = namespace["_resolve_daily_archive_identity"]
     info = {"ready": True, "source_id": "src", "dataset_id": "dataset"}
@@ -303,7 +303,7 @@ def test_ws_vehicle_identity_requires_one_normalized_unique_vin():
 
 
 def test_capability_requires_every_coordinator_and_valid_timezone():
-    path = ROOT / "custom_components" / "leapmotor" / "ws_api.py"
+    path = ROOT / "custom_components" / "leapmotor_cn" / "ws_api.py"
 
     ready = SimpleNamespace(daily_energy_v1_available=lambda: hass.config.time_zone == "Asia/Hong_Kong")
     not_ready = SimpleNamespace(daily_energy_v1_available=lambda: False)
@@ -325,7 +325,7 @@ def test_capability_requires_every_coordinator_and_valid_timezone():
 
 
 def test_ws_v1_failure_is_explicit_and_never_falls_back_to_legacy_or_cloud_path():
-    path = ROOT / "custom_components" / "leapmotor" / "ws_api.py"
+    path = ROOT / "custom_components" / "leapmotor_cn" / "ws_api.py"
 
     class Connection:
         def __init__(self):
@@ -386,7 +386,7 @@ def test_ws_v1_failure_is_explicit_and_never_falls_back_to_legacy_or_cloud_path(
 
 
 def test_ws_v1_success_has_explicit_identity_and_preserves_legacy_body_fields():
-    path = ROOT / "custom_components" / "leapmotor" / "ws_api.py"
+    path = ROOT / "custom_components" / "leapmotor_cn" / "ws_api.py"
 
     class Connection:
         def __init__(self):
@@ -463,7 +463,7 @@ def test_ws_v1_success_has_explicit_identity_and_preserves_legacy_body_fields():
 
 
 def test_ws_legacy_success_does_not_claim_v1_identity_or_version():
-    path = ROOT / "custom_components" / "leapmotor" / "ws_api.py"
+    path = ROOT / "custom_components" / "leapmotor_cn" / "ws_api.py"
 
     class Connection:
         def __init__(self):
@@ -512,7 +512,7 @@ def test_ws_legacy_success_does_not_claim_v1_identity_or_version():
 
 
 def test_ensure_v1_serializes_ws_and_poll_callers_for_same_windows():
-    path = ROOT / "custom_components" / "leapmotor" / "coordinator.py"
+    path = ROOT / "custom_components" / "leapmotor_cn" / "coordinator.py"
     tree = ast.parse(path.read_text(encoding="utf-8-sig"))
     method = None
     for node in tree.body:
@@ -595,7 +595,7 @@ def test_ensure_v1_serializes_ws_and_poll_callers_for_same_windows():
 
 
 def test_ensure_v1_refreezes_generated_at_and_today_after_network_crosses_midnight():
-    path = ROOT / "custom_components" / "leapmotor" / "coordinator.py"
+    path = ROOT / "custom_components" / "leapmotor_cn" / "coordinator.py"
     tree = ast.parse(path.read_text(encoding="utf-8-sig"))
     method = next(item for node in tree.body
                   if isinstance(node, ast.ClassDef) and node.name == "LeapmotorCoordinator"
@@ -661,5 +661,5 @@ def test_ensure_v1_refreezes_generated_at_and_today_after_network_crosses_midnig
 def test_ws_daily_v1_error_path_never_calls_legacy_daily(monkeypatch=None):
     # Kept as a named test so both pytest and the local dependency-free runner can count it.
     assert inspect.iscoroutinefunction(
-        _extract(ROOT / "custom_components" / "leapmotor" / "ws_api.py",
+        _extract(ROOT / "custom_components" / "leapmotor_cn" / "ws_api.py",
                  {"ws_energy_daily"})["ws_energy_daily"])

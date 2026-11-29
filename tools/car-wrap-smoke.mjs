@@ -36,7 +36,7 @@ let textureUnits=8;const gl={MAX_TEXTURE_IMAGE_UNITS:1,MAX_TEXTURE_SIZE:2,getPar
 const viewer={renderer:{render(){},getContext(){return gl}},scene:{traverse(){}},camera:{},setFPS(){}};
 const handlers={},parent={postMessage(){}};const win={car,viewer,addEventListener(type,fn){handlers[type]=fn},newInit:async()=>{}};
 const env={window:win,document,parent,location:{origin:'http://localhost',search:'?car=C10'},URLSearchParams,performance:{now:()=>1},requestAnimationFrame:fn=>setImmediate(fn),cancelAnimationFrame:clearImmediate,setTimeout:()=>1,clearTimeout(){},Image:ControlledImage,console,matchMedia:()=>({matches:true,addEventListener(){}})};
-let view=readFileSync(new URL('../custom_components/leapmotor/www/car3d/view.js',import.meta.url),'utf8').replace('await import(`./index.js?v=${WRAPPER_VERSION}`);','');
+let view=readFileSync(new URL('../custom_components/leapmotor_cn/www/car3d/view.js',import.meta.url),'utf8').replace('await import(`./index.js?v=${WRAPPER_VERSION}`);','');
 await vm.runInNewContext(`(async()=>{${view}\n})()`,env);win.onFullCarLoaded();for(let i=0;i<5;i++)await new Promise(r=>setImmediate(r));
 const image=n=>'data:image/png;base64,'+n;
 const upload=(side,name)=>({image:image(name),side,x:50,y:50,scale:60,rotation:0,opacity:100});

@@ -153,7 +153,7 @@ follow: true      # 可选, 车动了自动居中(手动拖动后自动关掉)
 于是地图卡就只剩一个图标、没有任何底图。这张卡直接取高德瓦片
 (`webrd0x.is.autonavi.com`, 带中文路名), 国内秒开; 连不上高德时自动回落到 OSM。
 
-卡片的 JS 由集成注册成前端模块(见 `custom_components/leapmotor/__init__.py` 的
+卡片的 JS 由集成注册成前端模块(见 `custom_components/leapmotor_cn/__init__.py` 的
 `async_setup`), **不需要 HACS、不需要往 `www/` 拷文件、不需要手动加资源**。
 
 ### 坐标基准: 卡片自动换算, 用户不用管

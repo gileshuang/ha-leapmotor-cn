@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把 `poller/api_client.py` 同步到集成里(`custom_components/leapmotor/api.py`)。
+"""把 `poller/api_client.py` 同步到集成里(`custom_components/leapmotor_cn/api.py`)。
 
 为什么要同步而不是直接 import:HA 的自定义集成必须自带依赖,不能 import 仓库外的
 模块 —— 所以集成里放一份内容相同的副本,`poller/api_client.py` 始终是**唯一真源**。
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "poller" / "api_client.py"
-DST = ROOT / "custom_components" / "leapmotor" / "api.py"
+DST = ROOT / "custom_components" / "leapmotor_cn" / "api.py"
 BANNER = '''"""零跑汽车 API 客户端 —— **本文件由 tools/sync_api.py 从 poller/api_client.py 生成**。
 
 不要直接改这里:改动会在下次同步时被覆盖。请改 poller/api_client.py, 然后跑

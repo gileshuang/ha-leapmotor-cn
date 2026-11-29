@@ -55,7 +55,7 @@ Request:
 
 ```json
 {
-  "type": "leapmotor/sync/v2/membership",
+  "type": "leapmotor_cn/sync/v2/membership",
   "vehicle_id": "uuid",
   "kind": "trip",
   "record_id": "record-id",

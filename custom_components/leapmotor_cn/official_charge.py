@@ -242,7 +242,7 @@ class OfficialChargeStore:
     def __init__(self, hass: Any, vin: str, *, account_scope: str, store: Any = None) -> None:
         if store is None:
             from homeassistant.helpers.storage import Store
-            store = Store(hass, self.STORAGE_VERSION, f"leapmotor_{vin}_official_charges")
+            store = Store(hass, self.STORAGE_VERSION, f"leapmotor_cn_{vin}_official_charges")
 
         self.hass = hass
         self.vin = vin

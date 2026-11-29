@@ -6,7 +6,7 @@ import sqlite3
 
 import pytest
 
-_SPEC=importlib.util.spec_from_file_location("sync_archive",Path(__file__).parents[1]/"custom_components"/"leapmotor"/"sync_archive.py")
+_SPEC=importlib.util.spec_from_file_location("sync_archive",Path(__file__).parents[1]/"custom_components"/"leapmotor_cn"/"sync_archive.py")
 _MODULE=importlib.util.module_from_spec(_SPEC); _SPEC.loader.exec_module(_MODULE)
 SyncArchive=_MODULE.SyncArchive
 

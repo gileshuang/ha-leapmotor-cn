@@ -175,7 +175,7 @@ def main() -> int:
     sess.save(out)
     print(f"\n✅ 会话已写入 {out}")
     print("   （含签名密钥;2 小时后过期,届时重跑本脚本即可）")
-    print("\n下一步: 把 custom_components/leapmotor/ 放进 HA 的 config/custom_components/, "
+    print("\n下一步: 把 custom_components/leapmotor_cn/ 放进 HA 的 config/custom_components/, "
           "重启后在 设置 → 设备与服务 里添加「零跑」集成。")
     return 0
 

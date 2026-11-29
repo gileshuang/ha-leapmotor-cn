@@ -80,7 +80,7 @@ def test_coordinator_only_renews_on_signature_error():
     import pathlib
     import re
     src = (pathlib.Path(__file__).resolve().parent.parent / "custom_components"
-           / "leapmotor" / "coordinator.py").read_text(encoding="utf-8")
+           / "leapmotor_cn" / "coordinator.py").read_text(encoding="utf-8")
     assert 'is_signature_error({"code": code})' in src, "车况重试必须按签名族错误判定"
     assert "原样重试一次(不换 token)" in src, "非签名错误应原样重试"
 

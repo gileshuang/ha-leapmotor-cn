@@ -18,7 +18,7 @@ import ast
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PKG = ROOT / "custom_components" / "leapmotor"
+PKG = ROOT / "custom_components" / "leapmotor_cn"
 
 
 def _src(name: str) -> str:

@@ -34,7 +34,7 @@
  * 行程轨迹改由「零跑·行程浏览」卡片负责(那里有缩略图/大图/叠加)。
  * (v1.6 起不再画 `sensor.*_xing_cheng_gui_ji` 的最近一段轨迹。)
  *
- * 这个文件由集成自动注册为前端模块(见 custom_components/leapmotor/__init__.py),
+ * 这个文件由集成自动注册为前端模块(见 custom_components/leapmotor_cn/__init__.py),
  * 用户不需要把它拷到 www/ 或手配资源。
  *
  * ⚠️ 本文件是 Lit + TS 重构版, 行为与视觉须与原 leapmotor-map.js **逐项等价**:

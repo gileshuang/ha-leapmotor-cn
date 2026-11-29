@@ -58,7 +58,7 @@ const env={window:win,document:doc,parent,matchMedia:()=>media,location:{origin:
   innerWidth:400,innerHeight:300,URLSearchParams,performance:{now:()=>now},requestAnimationFrame:cb=>setImmediate(()=>{now+=34;cb(now)}),cancelAnimationFrame:clearImmediate,
   setTimeout:cb=>{timers.push(cb);return timers.length},clearTimeout(){},Image:class{set src(_){setImmediate(()=>this.onload?.())}},console};
 env.location.search+='&preload='+encodeURIComponent(JSON.stringify(['C16_2025/C16_2025_full_car.fbx','https://other.example/car.fbx']));
-const src=readFileSync(new URL('../custom_components/leapmotor/www/car3d/view.js',import.meta.url),'utf8').replace('await import(`./index.js?v=${WRAPPER_VERSION}`);','');
+const src=readFileSync(new URL('../custom_components/leapmotor_cn/www/car3d/view.js',import.meta.url),'utf8').replace('await import(`./index.js?v=${WRAPPER_VERSION}`);','');
 await vm.runInNewContext(`(async()=>{${src}\n})()`,env);
 assert.deepEqual(preloads.map(el=>[el.href,el.as,el.crossOrigin]),[['./C16_2025/C16_2025_full_car.fbx','fetch','anonymous']],'仅预加载本地模型路径，忽略外部地址');
 const send=data=>handlers.message({source:parent,origin:'http://localhost',data});

@@ -35,6 +35,6 @@ jobs:
         run: npm run build
       - name: 校验产物与源码同步(漏跑 npm run build 会在这里失败)
         # 构建后再 git diff: 若 www/*.js 有变化, 说明提交的产物与 src/ 不同步
-        run: git diff --exit-code -- custom_components/leapmotor/www
+        run: git diff --exit-code -- custom_components/leapmotor_cn/www
       - name: 卡片、风格与车模冒烟测试
         run: npm run smoke

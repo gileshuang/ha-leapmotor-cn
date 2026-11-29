@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "custom_components" / "leapmotor"))
+sys.path.insert(0, str(ROOT / "custom_components" / "leapmotor_cn"))
 from official_charge import (  # noqa: E402
     MATCH_START_TOLERANCE_SECONDS,
     normalize_detail_response,

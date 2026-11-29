@@ -11,11 +11,11 @@ from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "custom_components" / "leapmotor"))
+sys.path.insert(0, str(ROOT / "custom_components" / "leapmotor_cn"))
 
 from charge_history import ChargeHistoryIndex  # noqa: E402
 
-WS_PATH = ROOT / "custom_components" / "leapmotor" / "ws_api.py"
+WS_PATH = ROOT / "custom_components" / "leapmotor_cn" / "ws_api.py"
 ZONE = ZoneInfo("Asia/Hong_Kong")
 
 

@@ -5,7 +5,7 @@ import types
 from pathlib import Path
 import pytest
 
-pkg=types.ModuleType('_amap_test');pkg.__path__=[str(Path(__file__).resolve().parents[1]/'custom_components/leapmotor')];sys.modules['_amap_test']=pkg
+pkg=types.ModuleType('_amap_test');pkg.__path__=[str(Path(__file__).resolve().parents[1]/'custom_components/leapmotor_cn')];sys.modules['_amap_test']=pkg
 mod=importlib.import_module('_amap_test.amap')
 
 def test_amap_key_params_and_clean_results():

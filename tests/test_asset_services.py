@@ -4,7 +4,7 @@ from __future__ import annotations
 import ast
 import pathlib
 
-PKG = pathlib.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor"
+PKG = pathlib.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor_cn"
 
 
 def _init_tree() -> tuple[str, ast.Module]:

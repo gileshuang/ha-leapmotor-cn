@@ -8,9 +8,9 @@ from types import SimpleNamespace
 
 
 package = types.ModuleType("_account_runtime_test")
-package.__path__ = [str(Path(__file__).resolve().parents[1] / "custom_components" / "leapmotor")]
+package.__path__ = [str(Path(__file__).resolve().parents[1] / "custom_components" / "leapmotor_cn")]
 const = types.ModuleType("_account_runtime_test.const")
-const.DOMAIN = "leapmotor"
+const.DOMAIN = "leapmotor_cn"
 sys.modules[package.__name__] = package
 sys.modules[const.__name__] = const
 mod = importlib.import_module("_account_runtime_test.account_runtime")
@@ -151,7 +151,7 @@ def test_notification_identity_separates_login_devices_for_the_same_phone():
 
 
 def test_coordinator_initializes_home_assistant_before_account_attach():
-    source = Path(__file__).resolve().parents[1] / "custom_components" / "leapmotor" / "coordinator.py"
+    source = Path(__file__).resolve().parents[1] / "custom_components" / "leapmotor_cn" / "coordinator.py"
     tree = ast.parse(source.read_text(encoding="utf-8"))
     coordinator = next(node for node in tree.body
                        if isinstance(node, ast.ClassDef) and node.name == "LeapmotorCoordinator")

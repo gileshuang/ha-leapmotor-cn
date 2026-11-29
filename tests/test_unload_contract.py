@@ -13,7 +13,7 @@
 2. 本包有 `time.py`(HA 的 time 实体平台), 它在首次 forward setup 时被导入,
    Python 会把子模块挂到**包对象**上 —— 那正是 `__init__.py` 的全局命名空间 →
    原先 `import time` 绑定的标准库 time 被顶掉 → 之后 `__init__.py` 里任何
-   `time.time()` 都抛 `AttributeError: module 'custom_components.leapmotor.time'
+   `time.time()` 都抛 `AttributeError: module 'custom_components.leapmotor_cn.time'
    has no attribute 'time'`(重载时 setup 直接失败; 卸载时日志出现
    「同步采集卸载事实写入失败: AttributeError」)。
 
@@ -31,7 +31,7 @@ import textwrap
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PKG = ROOT / "custom_components" / "leapmotor"
+PKG = ROOT / "custom_components" / "leapmotor_cn"
 INIT = PKG / "__init__.py"
 
 

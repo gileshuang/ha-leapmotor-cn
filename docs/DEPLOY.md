@@ -13,7 +13,7 @@
 
 ```bash
 # 方式 1: 直接复制(HACS 用户可把本仓库加为自定义仓库)
-#   把 custom_components/leapmotor/ 放到 HA 的 config/custom_components/ 下
+#   把 custom_components/leapmotor_cn/ 放到 HA 的 config/custom_components/ 下
 #   然后重启 HA → 设置 → 设备与服务 → 添加集成 → 搜「零跑」
 ```
 
@@ -48,7 +48,7 @@ python scripts/login.py --phone 138xxxxxxxx -o session.json     # 或 python scr
 
 | 现象 | 原因 / 处理 |
 |---|---|
-| 添加集成时搜不到「零跑」 | 目录层级不对(应为 `config/custom_components/leapmotor/manifest.json`),或没重启 HA |
+| 添加集成时搜不到「零跑」 | 目录层级不对(应为 `config/custom_components/leapmotor_cn/manifest.json`),或没重启 HA |
 | 登录提示"账号下没有可用车辆" | 子账号还没被共享车辆 —— 见 SETUP.md 第 0 步 |
 | 提示 `1023 环境被风控` | **静默等 30 分钟,期间不要重试**(重试会延长冷却),之后只试一次 |
 | 实体出现但点了没反应 | 看「最近指令回执」实体;`result:40 无此权限` = 该子账号在这辆车上没有这条指令的授权 |

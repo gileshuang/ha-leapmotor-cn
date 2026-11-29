@@ -23,7 +23,7 @@ from types import SimpleNamespace
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "custom_components" / "leapmotor"))
+sys.path.insert(0, str(ROOT / "custom_components" / "leapmotor_cn"))
 
 import car3d  # noqa: E402
 
@@ -105,12 +105,12 @@ def test_profile_root_claims_legacy_assets_in_executor(base, monkeypatch):
 
     def configured_entries(domain):
         assert get_ident() == loop_thread
-        assert domain == "leapmotor"
+        assert domain == "leapmotor_cn"
         return entries
 
     monkeypatch.setattr(car3d, "read_manifest", read_in_executor)
     monkeypatch.setattr(car3d, "write_manifest", write_in_executor)
-    monkeypatch.setattr(car3d, "_domain", lambda: "leapmotor")
+    monkeypatch.setattr(car3d, "_domain", lambda: "leapmotor_cn")
     hass = SimpleNamespace(
         config=SimpleNamespace(path=lambda _: str(base)),
         config_entries=SimpleNamespace(async_entries=configured_entries),
@@ -609,18 +609,18 @@ def test_probe_extra_assembles_integration_side(tmp_path):
     # probe_extra 用了相对导入(包内), 离线测试时按包方式挂进来
     pkg_dir = ROOT / "custom_components"
     spec = importlib.util.spec_from_file_location(
-        "leapmotor", pkg_dir / "leapmotor" / "__init__.py",
-        submodule_search_locations=[str(pkg_dir / "leapmotor")])
+        "leapmotor_cn", pkg_dir / "leapmotor_cn" / "__init__.py",
+        submodule_search_locations=[str(pkg_dir / "leapmotor_cn")])
     pkg = importlib.util.module_from_spec(spec)
-    sys.modules["leapmotor"] = pkg
+    sys.modules["leapmotor_cn"] = pkg
     try:
         spec.loader.exec_module(pkg)          # 引 HA 会失败
     except Exception:                          # noqa: BLE001
         pass
     spec2 = importlib.util.spec_from_file_location(
-        "leapmotor.car3d", pkg_dir / "leapmotor" / "car3d.py")
+        "leapmotor_cn.car3d", pkg_dir / "leapmotor_cn" / "car3d.py")
     mod = importlib.util.module_from_spec(spec2)
-    sys.modules["leapmotor.car3d"] = mod
+    sys.modules["leapmotor_cn.car3d"] = mod
     spec2.loader.exec_module(mod)
 
     extra = mod.probe_extra(
@@ -637,8 +637,8 @@ def test_probe_extra_assembles_integration_side(tmp_path):
     assert extra["reev"]["now"] is True                      # 燃油续航 180 > 0
     assert extra["reev"]["ranges"]["total_km"] == 280
     # 收尾: 别把半初始化的包留在 sys.modules 里影响别的测试
-    sys.modules.pop("leapmotor.car3d", None)
-    sys.modules.pop("leapmotor", None)
+    sys.modules.pop("leapmotor_cn.car3d", None)
+    sys.modules.pop("leapmotor_cn", None)
 
 
 # ── 云端用 modelType 声明"这辆车有什么素材"(车型差异只在这里, 端点各车型一致) ──
@@ -744,7 +744,7 @@ def test_model_type_2_is_not_written_as_a_permanent_fact():
     写成"这辆车没有 3D 素材"就是一条会过期的断言。
     """
     import ast as _ast
-    src = pathlib.Path(ROOT / "custom_components" / "leapmotor" / "car3d.py").read_text(
+    src = pathlib.Path(ROOT / "custom_components" / "leapmotor_cn" / "car3d.py").read_text(
         encoding="utf-8")
     assert "note_unsupported" in src
     tree = _ast.parse(src)

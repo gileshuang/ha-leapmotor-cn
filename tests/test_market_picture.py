@@ -5,7 +5,7 @@ from threading import Barrier
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "custom_components" / "leapmotor"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "custom_components" / "leapmotor_cn"))
 
 from market_picture import (  # noqa: E402
     catalogue_code,

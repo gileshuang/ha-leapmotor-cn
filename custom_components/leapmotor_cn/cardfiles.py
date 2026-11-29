@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from homeassistant.components.lovelace.resources import ResourceStorageCollection
 
-CARD_URL_STATIC = "/leapmotor-card/"
+CARD_URL_STATIC = "/leapmotor-cn-card/"
 
 
 async def async_ensure_card_resource(resources: ResourceStorageCollection, url: str) -> None:

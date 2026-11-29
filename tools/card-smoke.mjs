@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, resolve } from "node:path";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const WWW = resolve(ROOT, "custom_components/leapmotor/www");
+const WWW = resolve(ROOT, "custom_components/leapmotor_cn/www");
 
 /** 把 JSDOM 的浏览器全局装到 globalThis, 让按 ESM 加载的 bundle 能用它们。 */
 function installGlobals(window) {
@@ -835,7 +835,7 @@ for (const name of CARDS) {
       callWS: async (msg) => {
         if (!wsOk) throw new Error("HA 还没起来");
         if (msg.type === "config/entity_registry/list") return [
-          { entity_id: "sensor.reg_battery", platform: "leapmotor", device_id: "dev1",
+          { entity_id: "sensor.reg_battery", platform: "leapmotor_cn", device_id: "dev1",
             translation_key: "battery", unique_id: "V_battery", disabled_by: null },
         ];
         if (msg.type === "config/device_registry/list") return [{ id: "dev1", name: "零跑 C10", model: "C10" }];
@@ -1103,7 +1103,7 @@ for (const name of CARDS) {
             model_param: { carType: "C10", year: 2026, carTypeCode: "530舒享版", colorCode: 2, seat: 5 },
             colors: [{ tsp: 0, name: "金属黑", hex: "#353535" }],
             options: { car3d_color: "", car3d_bg: "auto", car3d_image: "" },
-            base_url: "/leapmotor-card/car3d/view.html", state: "ready", error: "" };
+            base_url: "/leapmotor-cn-card/car3d/view.html", state: "ready", error: "" };
         }
         if (msg.type === "config/entity_registry/list") return [];
         if (msg.type === "config/device_registry/list") return [];
@@ -1197,7 +1197,7 @@ for (const name of CARDS) {
         return [["battery", "sensor.dian_liang"], ["range", "sensor.xu_hang"],
                 ["fuel_level", "sensor.sheng_yu_ran_you"], ["fuel_range", "sensor.ran_you_xu_hang"],
                 ["total_range", "sensor.you_dian_zong_xu_hang"], ["fuel_consumption", "sensor.you_hao"]]
-          .map(([k, id]) => ({ entity_id: id, platform: "leapmotor", device_id: "dev1",
+          .map(([k, id]) => ({ entity_id: id, platform: "leapmotor_cn", device_id: "dev1",
             translation_key: k, unique_id: "VIN1_" + k, disabled_by: null }));
       }
       if (msg.type === "config/device_registry/list") return [{ id: "dev1", name: "零跑 C10", model: "C10" }];
@@ -1641,9 +1641,9 @@ for (const name of CARDS) {
       twoDev.callWS = async (msg) => {
         if (msg.type === "config/entity_registry/list") {
           return [
-            { entity_id: "sensor.d1_battery", platform: "leapmotor", device_id: "d1",
+            { entity_id: "sensor.d1_battery", platform: "leapmotor_cn", device_id: "d1",
               translation_key: "battery", unique_id: "V1_battery", disabled_by: null },
-            { entity_id: "sensor.d2_battery", platform: "leapmotor", device_id: "d2",
+            { entity_id: "sensor.d2_battery", platform: "leapmotor_cn", device_id: "d2",
               translation_key: "battery", unique_id: "V2_battery", disabled_by: null },
           ];
         }
@@ -1707,7 +1707,7 @@ for (const name of CARDS) {
       }
       h.callWS = async (msg) => {
         if (msg.type === "config/entity_registry/list") {
-          return reg.map(([k, id]) => ({ entity_id: id, platform: "leapmotor", device_id: "dev1",
+          return reg.map(([k, id]) => ({ entity_id: id, platform: "leapmotor_cn", device_id: "dev1",
             translation_key: k, unique_id: "VIN1_" + k, disabled_by: null }));
         }
         if (msg.type === "config/device_registry/list") return [{ id: "dev1", name: "零跑 C10", model: "C10" }];
@@ -1803,7 +1803,7 @@ for (const name of CARDS) {
       h.callWS = async (msg) => {
         wsLog.push(msg.type);
         if (msg.type === "config/entity_registry/list") {
-          return [{ entity_id: "sensor.x", platform: "leapmotor", device_id: "dev1",
+          return [{ entity_id: "sensor.x", platform: "leapmotor_cn", device_id: "dev1",
             translation_key: "battery", unique_id: "VIN1_battery", disabled_by: null }];
         }
         if (msg.type === "config/device_registry/list") {
@@ -1816,7 +1816,7 @@ for (const name of CARDS) {
             model_param: { carType: "C10", year: 2026, carTypeCode: "530舒享版", colorCode: 8, seat: 5 },
             colors: [{ tsp: 0, name: "金属黑", hex: "#353535" }],
             options: { car3d_color: "", car3d_bg: "auto", car3d_image: optImg || "" },
-            base_url: "/leapmotor-card/car3d/view.html",
+            base_url: "/leapmotor-cn-card/car3d/view.html",
             state: st || (ready ? "ready" : "idle"), error: err || "",
           };
         }

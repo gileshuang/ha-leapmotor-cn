@@ -3,7 +3,7 @@
 凭据只从环境变量读(HA_HOST/HA_USER/HA_PASSWORD), 不写进仓库。
 
 流程:
-  1. 在 HA 上把现有 /config/custom_components/leapmotor 打包成 tar 备份(带回滚路径)
+  1. 在 HA 上把现有 /config/custom_components/leapmotor_cn 打包成 tar 备份(带回滚路径)
   2. 上传集成文件(复用 tools/deploy_ha.py 的文件清单与 sudo/cat 写法)
   3. 可选重启(ha core restart)
 
@@ -50,7 +50,7 @@ def main() -> int:
         rc = out.channel.recv_exit_status()
         return (out.read() + err.read()).decode("utf-8", "replace") + f"[rc={rc}]"
 
-    dst = posixpath.join(args.config_dir, "custom_components", "leapmotor")
+    dst = posixpath.join(args.config_dir, "custom_components", "leapmotor_cn")
 
     # ── 1. 备份(可撤回) ──
     ts = run("date +%Y%m%d-%H%M%S").split("[rc")[0].strip()

@@ -1,7 +1,7 @@
 import sys,time
 from pathlib import Path
 from types import SimpleNamespace
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"custom_components/leapmotor"))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"custom_components/leapmotor_cn"))
 from capabilities import capability_view,pending_commands
 
 

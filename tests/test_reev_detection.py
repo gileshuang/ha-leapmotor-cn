@@ -16,7 +16,7 @@ from __future__ import annotations
 import ast
 import pathlib
 
-PKG = pathlib.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor"
+PKG = pathlib.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor_cn"
 
 
 def _func_src(path: pathlib.Path, name: str) -> str:
@@ -90,7 +90,7 @@ def test_reev_marker_is_exposed_for_the_cards():
 def test_energy_option_exists_and_wins_over_auto():
     """选项「能源类型」要真的接进判定: 纯电 → 不建燃油实体, 增程 → 强制建。"""
     conf = pathlib.Path(__file__).resolve().parent.parent / \
-        "custom_components" / "leapmotor" / "config_flow.py"
+        "custom_components" / "leapmotor_cn" / "config_flow.py"
     flow = conf.read_text(encoding="utf-8")
     assert "CONF_ENERGY_TYPE" in flow, "配置流程里没有「能源类型」选项"
     assert 'translation_key="energy_type"' in flow, "能源类型选择器缺少翻译键"

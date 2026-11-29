@@ -1,6 +1,6 @@
 {
-  "domain": "leapmotor",
-  "name": "零跑汽车",
+  "domain": "leapmotor_cn",
+  "name": "零跑汽车 CN",
   "after_dependencies": [
     "lovelace"
   ],
@@ -16,7 +16,7 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/MiRaToo/ha-leapmotor-cn/issues",
   "loggers": [
-    "custom_components.leapmotor"
+    "custom_components.leapmotor_cn"
   ],
   "version": "0.3.9"
 }

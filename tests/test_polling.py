@@ -62,7 +62,7 @@ def test_coordinator_allows_a_six_second_poll_interval():
     import pathlib as _p
     import re as _re
 
-    src = (_p.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor"
+    src = (_p.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor_cn"
            / "coordinator.py").read_text(encoding="utf-8")
     # 找出 timedelta_seconds 里用的下限(可以是字面量, 也可以是常量名)
     m = _re.search(r"def timedelta_seconds[\s\S]{0,400}?max\(([^,]+), seconds\)", src)
@@ -114,7 +114,7 @@ def test_short_stop_defaults_and_bounds():
     """默认值要在合理范围(默认开启 5 分钟, 允许 0=关闭)。"""
     import pathlib as _p
     import re as _re
-    src = (_p.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor"
+    src = (_p.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor_cn"
            / "const.py").read_text(encoding="utf-8")
     d = int(_re.search(r"DEFAULT_SHORT_STOP_SECONDS\s*=\s*(\d+)", src).group(1))
     m = int(_re.search(r"MAX_SHORT_STOP_SECONDS\s*=\s*(\d+)", src).group(1))
@@ -131,7 +131,7 @@ def test_photo_retry_backoff_is_increasing():
     """
     import pathlib as _p
     import re as _re
-    src = (_p.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor"
+    src = (_p.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor_cn"
            / "const.py").read_text(encoding="utf-8")
     steps = _re.search(r"PHOTO_RETRY_STEPS\s*=\s*\(([^)]+)\)", src)
     assert steps, "找不到 PHOTO_RETRY_STEPS"
@@ -152,13 +152,13 @@ def test_heavy_data_is_decoupled_from_fast_polling():
     """
     import pathlib as _p
     import re as _re
-    src = (_p.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor"
+    src = (_p.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor_cn"
            / "coordinator.py").read_text(encoding="utf-8")
     # 重数据分支必须由 _last_heavy + HEAVY_REFRESH_SECONDS 控制(与轮询档位无关)
     m = _re.search(r"if self\._last_heavy == 0\.0 or \(not driving", src)
     assert m, "重数据的触发条件应只看 _last_heavy(与轮询档位解耦)"
     assert "now - self._last_heavy >= HEAVY_REFRESH_SECONDS" in src, "重数据间隔应使用常量"
-    c = (_p.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor"
+    c = (_p.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor_cn"
          / "const.py").read_text(encoding="utf-8")
     heavy = int(_re.search(r"HEAVY_REFRESH_SECONDS\s*=\s*(\d+)", c).group(1))
     assert heavy >= 300, "重数据间隔不该太短: %ss" % heavy

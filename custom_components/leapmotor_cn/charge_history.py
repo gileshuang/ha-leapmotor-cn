@@ -54,7 +54,7 @@ class ChargeHistoryIndex:
             from homeassistant.helpers.storage import Store
             self._store = Store(
                 hass, CHARGE_HISTORY_STORE_VERSION,
-                f"leapmotor_{self.vin}_{CHARGE_HISTORY_STORE_KEY}",
+                f"leapmotor_cn_{self.vin}_{CHARGE_HISTORY_STORE_KEY}",
             )
         self.dataset_epoch = str(uuid.uuid4())
         self.change_seq = 0

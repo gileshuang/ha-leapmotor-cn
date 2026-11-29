@@ -40,7 +40,7 @@ class _ConfigFlow:
         self.hass = None
         self.context = {}
         self.flow_id = "test-flow"
-        self.handler = "leapmotor"
+        self.handler = "leapmotor_cn"
         self.source = "user"
 
     def async_show_form(self, *, step_id, data_schema=None, errors=None,
@@ -193,7 +193,7 @@ def flow():
     vol = _install_voluptuous()
     _install_homeassistant()
     package = types.ModuleType(PKG)
-    package.__path__ = [str(ROOT / "custom_components" / "leapmotor")]
+    package.__path__ = [str(ROOT / "custom_components" / "leapmotor_cn")]
     sys.modules[PKG] = package
     try:
         module = importlib.import_module(f"{PKG}.config_flow")
@@ -310,7 +310,7 @@ def test_valid_code_still_runs_login_and_vehicle_lookup(flow, client):
                                   "translations/zh-Hans.json",
                                   "translations/en.json"])
 def test_translation_files_match_new_flow(flow, name):
-    data = json.loads((ROOT / "custom_components" / "leapmotor" / name)
+    data = json.loads((ROOT / "custom_components" / "leapmotor_cn" / name)
                       .read_text(encoding="utf-8"))
     step = data["config"]["step"]
 

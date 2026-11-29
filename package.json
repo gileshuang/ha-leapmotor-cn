@@ -2,7 +2,7 @@
   "name": "ha-leapmotor-cn-cards",
   "version": "0.0.0",
   "private": true,
-  "description": "Lit + TypeScript sources for the leapmotor Lovelace cards (bundled to custom_components/leapmotor/www/)",
+  "description": "Lit + TypeScript sources for the leapmotor Lovelace cards (bundled to custom_components/leapmotor_cn/www/)",
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",

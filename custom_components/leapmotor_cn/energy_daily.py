@@ -138,7 +138,7 @@ class DailyEnergyV1Store:
             self._store = store
         else:
             from homeassistant.helpers.storage import Store
-            self._store = Store(hass, V1_STORE_VERSION, f"leapmotor_{self.vin}_{V1_STORE_KEY}")
+            self._store = Store(hass, V1_STORE_VERSION, f"leapmotor_cn_{self.vin}_{V1_STORE_KEY}")
         self._days: dict[str, dict] = {}
         self._tried: dict[str, float] = {}
 
@@ -386,7 +386,7 @@ class EnergyDayStore:
             self._store = store
         else:
             from homeassistant.helpers.storage import Store
-            self._store = Store(hass, STORE_VERSION, f"leapmotor_{vin}_energy_days")
+            self._store = Store(hass, STORE_VERSION, f"leapmotor_cn_{vin}_energy_days")
         self._days: dict[str, dict] = {}
         self._tried: dict[str, float] = {}
 

@@ -60,6 +60,24 @@ T03 车况读取提供[尝试性兼容与验证说明](docs/T03-COMPATIBILITY.md
 
 ## 安装
 
+> **本分支说明：集成身份已改为 `leapmotor_cn`**
+>
+> 本仓库是 `MiRaToo/ha-leapmotor-cn` 的分支，把集成标识从 `leapmotor` 改成了
+> **`leapmotor_cn`**：目录 `custom_components/leapmotor_cn`、服务 `leapmotor_cn.*`、
+> 本地存储 `leapmotor_cn_*`、卡片静态路径 `/leapmotor-cn-card/*`、界面名称“零跑汽车 CN”。
+> WebSocket 命令仍叫 `leapmotor/*` —— 命令名与 domain 无关，且是
+> [HA / App 原始观测同步协议](docs/APP-DATA-SYNC-V1.md)里与 App 联调的契约，不改动。
+>
+> 这样它可以和另一套占用 `custom_components/leapmotor`（domain `leapmotor`）的零跑集成
+> **同时安装、互不覆盖**。三点注意：
+>
+> - 卡片类型仍是 `custom:leapmotor-control` 等、本机偏好键仍是 `leapmotor.*`；
+>   只有两套都自带卡片时才会冲突，常见的另一套零跑集成不带卡片。
+> - 旧的 `leapmotor_*` 本地历史（行程 / 充电 / 能耗）不会被本分支读取；需要保留的话，
+>   把 `.storage/` 下对应文件改成 `leapmotor_cn_*` 再启动。
+> - Marketplace / HACS 目录里的 `ha-leapmotor-cn` 条目安装的是**上游主分支**
+>   （domain 仍是 `leapmotor`），与本分支不能混用；本分支请用下方「HACS 自定义仓库」或「手动安装」。
+
 项目地址（可直接复制）：
 
 GitHub：
@@ -81,13 +99,13 @@ https://gitcode.com/MiraRato/ha-leapmotor-cn
 **2026.11 及更新版本：[Marketplace](https://www.home-assistant.io/integrations/marketplace/#installing-a-repository)**
 
 1. 打开“设置 → Marketplace”，搜索 `ha-leapmotor-cn`，打开对应条目并点击“安装”。
-2. 安装后按弹出的配置向导登录。如果没有弹出向导，前往“设置 → 设备与服务 → 添加集成”，搜索“零跑汽车”。如果系统提示需要重启，先按提示重启。
+2. 安装后按弹出的配置向导登录。如果没有弹出向导，前往“设置 → 设备与服务 → 添加集成”，搜索“零跑汽车 CN”。如果系统提示需要重启，先按提示重启。
 
 **2026.10 及更早版本：HACS**
 
 1. 打开 HACS，搜索 `ha-leapmotor-cn`，打开对应条目并点击“下载”。
 2. 下载完成后，重启 Home Assistant。
-3. 前往“设置 → 设备与服务 → 添加集成”，搜索“零跑汽车”并完成登录。
+3. 前往“设置 → 设备与服务 → 添加集成”，搜索“零跑汽车 CN”并完成登录。
 
 如果暂时搜不到，请等目录同步，或使用下方的手动安装方式。旧版 HACS 用户也可以使用自定义仓库方式。
 
@@ -96,12 +114,12 @@ https://gitcode.com/MiraRato/ha-leapmotor-cn
 适用于 2026.10 及更早版本中已安装 HACS 的用户。2026.11 及更新版本请优先使用上方的 Marketplace 默认目录。
 
 1. 在 HACS 的集成页面添加[自定义仓库](https://github.com/MiRaToo/ha-leapmotor-cn)，类型选择“集成”。
-2. 下载“零跑汽车”并重启 Home Assistant。
-3. 前往“设置 → 设备与服务 → 添加集成”，搜索“零跑汽车”并完成登录。
+2. 下载“零跑汽车 CN”并重启 Home Assistant。
+3. 前往“设置 → 设备与服务 → 添加集成”，搜索“零跑汽车 CN”并完成登录。
 
 ### 手动安装
 
-从上方任一仓库下载代码，将 <code>custom_components/leapmotor</code> 目录复制到 Home Assistant 配置目录下的 <code>custom_components/</code>，重启 Home Assistant，再从“设置 → 设备与服务”添加“零跑汽车”。
+从上方任一仓库下载代码，将 <code>custom_components/leapmotor_cn</code> 目录复制到 Home Assistant 配置目录下的 <code>custom_components/</code>，重启 Home Assistant，再从“设置 → 设备与服务”添加“零跑汽车 CN”。
 
 安装后会创建车辆设备及对应实体。卡片资源由集成自动注册；在仪表盘中添加相应的自定义卡片即可。详细步骤见[接入指南](docs/SETUP.md)与[部署说明](docs/DEPLOY.md)。
 

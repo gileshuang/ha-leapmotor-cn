@@ -4,7 +4,7 @@
   * 版本号会拼进 Lovelace 资源的 `?v=`(见 __init__.py), 前端靠它做缓存刷新 ——
     若 JS 里改了版本、Python 侧没改(或反之), 用户就会**继续拿旧文件**, 表现为
     "改了前端但没生效"。历史上真出现过漂移, 当时纯靠人肉同步。
-  * 卡片源码现在在 src/(TS+Lit), 产物在 custom_components/leapmotor/www/*.js。
+  * 卡片源码现在在 src/(TS+Lit), 产物在 custom_components/leapmotor_cn/www/*.js。
     产物必须与 src 同步, 否则仓库里跑的是旧代码。
 
 本测试覆盖:
@@ -22,9 +22,9 @@ import re
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-INIT = ROOT / "custom_components" / "leapmotor" / "__init__.py"
+INIT = ROOT / "custom_components" / "leapmotor_cn" / "__init__.py"
 VERSION_TS = ROOT / "src" / "lib" / "version.ts"
-WWW = ROOT / "custom_components" / "leapmotor" / "www"
+WWW = ROOT / "custom_components" / "leapmotor_cn" / "www"
 
 # 卡片名 → (__init__.py 常量名, 产物文件名)
 CARDS = {

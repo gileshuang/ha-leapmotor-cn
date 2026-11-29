@@ -135,7 +135,7 @@ class ChargeRecorder:
                  timezone: ZoneInfo, account_scope: str = "") -> None:
         if store is None:
             from homeassistant.helpers.storage import Store
-            store = Store(hass, 1, f"leapmotor_{vin}_charges")
+            store = Store(hass, 1, f"leapmotor_cn_{vin}_charges")
         self._store = store
         self.capacity = capacity_kwh
         self.timezone = timezone

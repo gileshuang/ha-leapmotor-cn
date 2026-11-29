@@ -9,9 +9,9 @@ from types import SimpleNamespace
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-WS_PATH = ROOT / "custom_components/leapmotor/ws_api.py"
+WS_PATH = ROOT / "custom_components/leapmotor_cn/ws_api.py"
 spec = importlib.util.spec_from_file_location(
-    "_sync_ws_archive", ROOT / "custom_components/leapmotor/sync_archive.py"
+    "_sync_ws_archive", ROOT / "custom_components/leapmotor_cn/sync_archive.py"
 )
 archive_module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(archive_module)

@@ -231,7 +231,7 @@ class LeapmotorCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         try:
             from homeassistant.helpers.storage import Store
             if self._heavy_store is None:
-                self._heavy_store = Store(self.hass, 1, f"leapmotor_{self.vin}_heavy")
+                self._heavy_store = Store(self.hass, 1, f"leapmotor_cn_{self.vin}_heavy")
             data = await self._heavy_store.async_load() or {}
             self._config = data.get("config") or self._config or {}
             self._charge_plan = data.get("charge_plan") or {}
@@ -248,7 +248,7 @@ class LeapmotorCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         try:
             if self._heavy_store is None:
                 from homeassistant.helpers.storage import Store
-                self._heavy_store = Store(self.hass, 1, f"leapmotor_{self.vin}_heavy")
+                self._heavy_store = Store(self.hass, 1, f"leapmotor_cn_{self.vin}_heavy")
             self._heavy_store.async_delay_save(
                 lambda: {
                     "config": self._config,

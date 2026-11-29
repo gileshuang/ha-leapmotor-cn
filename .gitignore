@@ -1,0 +1,8 @@
+# 前端构建依赖与本地 Python 虚拟环境（都只是开发用，不入库）
+node_modules/
+.venv/
+
+# Python / 测试中间产物
+__pycache__/
+*.py[cod]
+.pytest_cache/

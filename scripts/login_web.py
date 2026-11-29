@@ -100,8 +100,8 @@ RESULT_RETRY = """<div class="card"><div class="msg err">✗ {message}</div>
 上面这一步是"用账号 token 换车端 token",可以单独重试。</p>
 </div>{log}"""
 
-HINT_ADDON = ('<p class="muted">可以关闭本页 —— 把 custom_components/leapmotor/ 放进 HA 的 config/custom_components/ 后重启, 再在 设置 → 设备与服务 里添加「零跑」集成。</p>')
-HINT_CLI = ('<p class="muted">可以关闭本页。之后把 custom_components/leapmotor/ 放进 HA 的 '
+HINT_ADDON = ('<p class="muted">可以关闭本页 —— 把 custom_components/leapmotor_cn/ 放进 HA 的 config/custom_components/ 后重启, 再在 设置 → 设备与服务 里添加「零跑」集成。</p>')
+HINT_CLI = ('<p class="muted">可以关闭本页。之后把 custom_components/leapmotor_cn/ 放进 HA 的 '
             'config/custom_components/ 并重启, 再在 设置 → 设备与服务 里添加「零跑」集成。</p>')
 
 

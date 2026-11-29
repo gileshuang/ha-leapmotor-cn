@@ -23,9 +23,9 @@ def _load_module():
             "homeassistant.helpers.entity_registry": entity_registry,
         })
     package = types.ModuleType("_vehicle_selector_test")
-    package.__path__ = [str(Path(__file__).resolve().parents[1] / "custom_components" / "leapmotor")]
+    package.__path__ = [str(Path(__file__).resolve().parents[1] / "custom_components" / "leapmotor_cn")]
     const = types.ModuleType("_vehicle_selector_test.const")
-    const.DOMAIN = "leapmotor"
+    const.DOMAIN = "leapmotor_cn"
     sys.modules[package.__name__] = package
     sys.modules[const.__name__] = const
     return importlib.import_module("_vehicle_selector_test.vehicle_selector")
@@ -61,7 +61,7 @@ def setup(entries, loaded_ids=None):
         for entry in entries if entry.entry_id in loaded_ids
     }
     hass = SimpleNamespace(
-        data={"leapmotor": coordinators}, config_entries=Entries(entries),
+        data={"leapmotor_cn": coordinators}, config_entries=Entries(entries),
         device_registry=Registry(), entity_registry=Registry(),
     )
     return hass, coordinators
@@ -102,9 +102,9 @@ def test_all_supplied_selectors_must_identify_the_same_vehicle():
 def test_device_and_entity_registry_select_the_configured_vin():
     a, b = entry("a", "VIN-A"), entry("b", "VIN-B")
     hass, coordinators = setup([a, b])
-    hass.device_registry = Registry([SimpleNamespace(id="dev-b", identifiers={("leapmotor", "VIN-B")})])
+    hass.device_registry = Registry([SimpleNamespace(id="dev-b", identifiers={("leapmotor_cn", "VIN-B")})])
     hass.entity_registry = Registry([SimpleNamespace(
-        entity_id="sensor.vehicle_b_battery", platform="leapmotor", config_entry_id="b",
+        entity_id="sensor.vehicle_b_battery", platform="leapmotor_cn", config_entry_id="b",
     )])
     assert mod.resolve_coordinator(hass, {"device_id": "dev-b"}) is coordinators["b"]
     assert mod.resolve_coordinator(hass, {"entity_id": "sensor.vehicle_b_battery"}) is coordinators["b"]

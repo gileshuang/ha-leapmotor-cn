@@ -15,7 +15,7 @@ from __future__ import annotations
 import pathlib
 import re
 
-PKG = pathlib.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor"
+PKG = pathlib.Path(__file__).resolve().parent.parent / "custom_components" / "leapmotor_cn"
 
 
 def test_no_update_listener_registered():

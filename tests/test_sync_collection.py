@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def bind_group_helpers(coordinator):
-    path = ROOT / "custom_components/leapmotor/coordinator.py"
+    path = ROOT / "custom_components/leapmotor_cn/coordinator.py"
     tree = ast.parse(path.read_text(encoding="utf-8"))
     cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "LeapmotorCoordinator")
     nodes = [n for n in cls.body if getattr(n, "name", "") in
@@ -164,7 +164,7 @@ def test_failed_poll_does_not_reuse_previous_observation(collector):
 
 
 def test_account_vehicle_lookup_ignores_archive_and_runtime_markers():
-    path = ROOT / "custom_components/leapmotor/config_flow.py"
+    path = ROOT / "custom_components/leapmotor_cn/config_flow.py"
     tree = ast.parse(path.read_text(encoding="utf-8-sig"))
     method = next(n for cls in tree.body if isinstance(cls, ast.ClassDef)
                   for n in cls.body if getattr(n, "name", "") == "_saved_account_vehicles")
@@ -172,7 +172,7 @@ def test_account_vehicle_lookup_ignores_archive_and_runtime_markers():
     method.returns = None
     for arg in method.args.args:
         arg.annotation = None
-    ns = {"DOMAIN": "leapmotor", "context_key": lambda data, _: data["account"],
+    ns = {"DOMAIN": "leapmotor_cn", "context_key": lambda data, _: data["account"],
           "log": logging.getLogger(__name__)}
     exec(compile(ast.Module(body=[method], type_ignores=[]), str(path), "exec"), ns)
     entry = SimpleNamespace(entry_id="one", data={"account": "account-a"})
@@ -183,7 +183,7 @@ def test_account_vehicle_lookup_ignores_archive_and_runtime_markers():
     async def executor(fn, *args):
         return fn(*args)
 
-    flow = SimpleNamespace(hass=SimpleNamespace(data={"leapmotor": {
+    flow = SimpleNamespace(hass=SimpleNamespace(data={"leapmotor_cn": {
         "_frontend_registered": True, "_sync_archive_v1": object(), "one": runtime}},
         async_add_executor_job=executor))
     result = run(ns["_saved_account_vehicles"](flow, entry, api.Session(), None))
@@ -195,7 +195,7 @@ def test_unloading_one_vehicle_keeps_shared_archive_available(collector, monkeyp
     import types
     coordinator, archive, vehicle = collector
     other = archive.run("ensure_vehicle", "ANOTHER")
-    path = ROOT / "custom_components/leapmotor/__init__.py"
+    path = ROOT / "custom_components/leapmotor_cn/__init__.py"
     tree = ast.parse(path.read_text(encoding="utf-8"))
     method = next(n for n in tree.body if isinstance(n, ast.AsyncFunctionDef) and n.name == "async_unload_entry")
     method.returns = None
@@ -205,7 +205,7 @@ def test_unloading_one_vehicle_keeps_shared_archive_available(collector, monkeyp
     module = types.ModuleType("_sync_unload_test.account_runtime")
     module.detach = lambda item: detached.append(item)
     monkeypatch.setitem(sys.modules, module.__name__, module)
-    ns = {"DOMAIN":"leapmotor", "PLATFORMS":[], "__package__":"_sync_unload_test",
+    ns = {"DOMAIN":"leapmotor_cn", "PLATFORMS":[], "__package__":"_sync_unload_test",
           "time":api.time, "log":logging.getLogger(__name__)}
     exec(compile(ast.Module(body=[method], type_ignores=[]), str(path), "exec"), ns)
 
@@ -213,7 +213,7 @@ def test_unloading_one_vehicle_keeps_shared_archive_available(collector, monkeyp
         return True
 
     coordinator.hass.config_entries = SimpleNamespace(async_unload_platforms=unload)
-    coordinator.hass.data = {"leapmotor":{"one":coordinator,"two":object(),"_sync_archive_v1":archive}}
+    coordinator.hass.data = {"leapmotor_cn":{"one":coordinator,"two":object(),"_sync_archive_v1":archive}}
     assert run(ns["async_unload_entry"](coordinator.hass, SimpleNamespace(entry_id="one")))
     assert detached == [coordinator]
     assert archive.ready
