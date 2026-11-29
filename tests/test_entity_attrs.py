@@ -29,6 +29,8 @@ INHERITED = {
     "coordinator", "_config", "async_write_ha_state", "schedule_update_ha_state",
     "async_on_remove", "registry_entry", "device_entry", "unique_id",
     "state", "available", "name", "should_poll",
+    # 本包基类 entity.py 提供的: 描述对象与 cn_port 视图读取器
+    "entity_description", "_view", "_status",
 }
 # `_attr_xxx` 是 HA 的声明式属性(类级赋值, 不在 __init__ 里), 一律放行
 ATTR_PREFIX = "_attr_"
@@ -37,7 +39,7 @@ ATTR_PREFIX = "_attr_"
 # 静态检查会误报, 而且它们不在本次要防的 bug 类型里。
 ENTITY_MODULES = [
     "entity.py", "lock.py", "climate.py", "switch.py", "number.py", "time.py",
-    "button.py", "sensor.py", "device_tracker.py", "image.py", "text.py",
+    "button.py", "sensor.py", "binary_sensor.py", "device_tracker.py", "image.py", "text.py",
 ]
 
 

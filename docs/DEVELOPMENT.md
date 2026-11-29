@@ -225,3 +225,46 @@ npm run smoke
 修改前端源码后同步构建产物；卡片版本号在 `src/lib/version.ts` 与集成注册处保持一致。新增服务时补全 `services.yaml`、翻译与字段声明。测试失败或缺少实车验证的行为应写明限制。
 
 文档分类与维护约定见 [文档索引](README.md)。
+
+## 9. 移植实体：kerniger CN 0.8.0b4 的只读传感器
+
+2026-11 起本集成多了一组**只读**传感器，逐项移植自
+`kerniger/leapmotor-ha` 的 CN 支持（分支 `feat/eu-cn-0.8.0b1`，版本 0.8.0b4）。共 25 个：
+
+| 平台 | 数量 | 实体 |
+|---|---|---|
+| `sensor` | 16 | `Battery` / `Remaining range` / `Odometer` / `Interior temperature` / `Precise battery` / `Standard range` / `Speed` / `Battery voltage` / `Battery current` / `Minimum battery temperature` / `Remaining charge time` / `Climate set temperature` / 四轮胎压(kPa) |
+| `sensor`(文本) | 1 | `Charge state` |
+| `binary_sensor` | 8 | `Sentry mode` / `AC charging input` / `DC charging input` / `Charge completed` / 四车门 |
+
+### 三条约定（改动前先读）
+
+1. **名称不翻译**：这 25 个实体的 `name` 就是参照实现的英文原文；本集成原有实体（中文名）不受影响。
+   两者会出现在**同一台车辆设备**下（device identifier 与 `entity.py` 一致），不会新建第二个设备。
+2. **逻辑保真**：信号名表、`chargeState` 码表、数值区间钳制、15 分钟陈旧判定全部照抄参照实现。
+   其中 **`chargeState=5`（CN 真车上的"非连接"）不在码表内 → 实体显示 unknown**，这是刻意保留的
+   （用户 2026-11-30 决定），不要"顺手修好"。
+3. **不搬认证与 HTTP**：参照实现的 `cn_auth.py` / `config_flow.py` / session store 一概不引入；
+   数据来自本集成自身的轮询帧（`CarState.raw`），**不新增任何云端请求**。
+
+### 代码落点
+
+| 文件 | 职责 |
+|---|---|
+| `cn_port.py` | 纯逻辑层（不 import HA）：信号名表、码表、钳制区间、陈旧判定、`build_cn_view()` |
+| `sensor.py` | 16 数值 + 1 文本实体的描述表与类；`PORT_SOURCE_SIGNALS` 门禁表 |
+| `binary_sensor.py` | 8 个二进制实体；车门实体自带 15 分钟过期定时器 |
+| `entity.py` | `setup_port_discovery()`（fail-closed 门禁 + 晚到信号补建）与 `LeapmotorPortEntity` |
+| `coordinator.py` | 每轮在 `_build_result()` 里挂一份 `cn_port` 视图（纯字典组装） |
+
+### 门禁规则
+
+实体只在**来源信号本轮真的返回了**时创建（`cn_raw_signal_names` 里出现该具名信号）；
+之后晚到的信号会补建实体，已建过的不会重复创建。B05 是唯一例外：整车型直接放行全量 profile，
+避免休眠车首帧不完整导致实体消失（与参照实现一致）。
+
+### 相关测试
+
+- `tests/test_cn_port.py`：码表 / 钳制 / 陈旧判定 / 视图组装（纯逻辑，无 HA）
+- `tests/test_cn_port_entities.py`：用 AST 守卫 25 个实体的 key、英文名、单位与门禁表
+- `tests/test_cn_port_import.py`：HA 桩下真 import（多继承 MRO）与发现行为（补建、去重、越界值）

@@ -9,6 +9,7 @@ from typing import Any
 from homeassistant.components.sensor import (
     SensorDeviceClass,
     SensorEntity,
+    SensorEntityDescription,
     SensorStateClass,
 )
 from homeassistant.config_entries import ConfigEntry
@@ -16,15 +17,21 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from homeassistant.const import (
+    PERCENTAGE,
     EntityCategory,
+    UnitOfElectricCurrent,
+    UnitOfElectricPotential,
+    UnitOfLength,
     UnitOfPressure,
     UnitOfTemperature,
+    UnitOfTime,
 )
 
 from .api import is_reev, reev_ranges
+from .cn_port import CHARGE_STATES, numeric_value
 from .const import DOMAIN
 from .coordinator import LeapmotorCoordinator, token_expiry
-from .entity import LeapmotorEntity
+from .entity import LeapmotorEntity, LeapmotorPortEntity, setup_port_discovery
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry,
@@ -64,6 +71,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry,
         LeapmotorLastResult(c),
         LeapmotorSession(c),
     ])
+    # ── kerniger CN 0.8.0b4 移植(16 数值 + 1 文本; 名称保持英文原文) ──
+    # 与上面这批的差别: 只建"本轮确实返回了来源信号"的实体(见 entity.setup_port_discovery),
+    # 所以不需要在任何车型上预先裁剪 —— 缺信号的车型自然就没有对应实体。
+    setup_port_discovery(entry, c, add, _port_supported_sensors, _port_factory(c))
 
 
 class _Base(LeapmotorEntity, SensorEntity):
@@ -829,3 +840,207 @@ class LeapmotorFuelConsumption(_Base):
         ec = self._ec
         return {"电耗_kwh_100km": ec.get("ec100km"),
                 "说明": "增程车的电耗/油耗是分开上报的(App 里也是两张图)"}
+
+
+# ══════════════════════════════════════════════════════════════════
+# kerniger CN 0.8.0b4 移植部分(16 数值 + 1 文本)
+#
+# 来源: kerniger/leapmotor-ha @ origin/feat/eu-cn-0.8.0b1 的 cn/sensor.py。
+# 约定: 实体名保持英文原文(不翻译); 单位 / device_class / state_class /
+#       信号门禁 / 数值区间都与参照实现逐项一致; 上方原有中文实体不受影响。
+# ══════════════════════════════════════════════════════════════════
+
+PORT_SENSOR_DESCRIPTIONS: tuple[SensorEntityDescription, ...] = (
+    SensorEntityDescription(
+        key="battery_percent",
+        name="Battery",
+        native_unit_of_measurement=PERCENTAGE,
+        device_class=SensorDeviceClass.BATTERY,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    SensorEntityDescription(
+        key="remaining_range_km",
+        name="Remaining range",
+        native_unit_of_measurement=UnitOfLength.KILOMETERS,
+        device_class=SensorDeviceClass.DISTANCE,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    SensorEntityDescription(
+        key="odometer_km",
+        name="Odometer",
+        native_unit_of_measurement=UnitOfLength.KILOMETERS,
+        device_class=SensorDeviceClass.DISTANCE,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+    ),
+    SensorEntityDescription(
+        key="interior_temp_c",
+        name="Interior temperature",
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        device_class=SensorDeviceClass.TEMPERATURE,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    SensorEntityDescription(
+        key="precise_battery_percent",
+        name="Precise battery",
+        native_unit_of_measurement=PERCENTAGE,
+        device_class=SensorDeviceClass.BATTERY,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    SensorEntityDescription(
+        key="standard_range_km",
+        name="Standard range",
+        native_unit_of_measurement=UnitOfLength.KILOMETERS,
+        device_class=SensorDeviceClass.DISTANCE,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    SensorEntityDescription(
+        key="speed_kmh",
+        name="Speed",
+        native_unit_of_measurement="km/h",
+        device_class=SensorDeviceClass.SPEED,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    SensorEntityDescription(
+        key="battery_voltage_v",
+        name="Battery voltage",
+        native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+        device_class=SensorDeviceClass.VOLTAGE,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    SensorEntityDescription(
+        key="battery_current_a",
+        name="Battery current",
+        native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
+        device_class=SensorDeviceClass.CURRENT,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    SensorEntityDescription(
+        key="minimum_battery_temp_c",
+        name="Minimum battery temperature",
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        device_class=SensorDeviceClass.TEMPERATURE,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    SensorEntityDescription(
+        key="remaining_charge_time_min",
+        name="Remaining charge time",
+        native_unit_of_measurement=UnitOfTime.MINUTES,
+        device_class=SensorDeviceClass.DURATION,
+    ),
+    SensorEntityDescription(
+        key="climate_set_temp_left_c",
+        name="Climate set temperature",
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        device_class=SensorDeviceClass.TEMPERATURE,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    SensorEntityDescription(
+        key="left_front_tire_pressure_kpa",
+        name="Left front tire pressure",
+        native_unit_of_measurement=UnitOfPressure.KPA,
+        device_class=SensorDeviceClass.PRESSURE,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    SensorEntityDescription(
+        key="right_front_tire_pressure_kpa",
+        name="Right front tire pressure",
+        native_unit_of_measurement=UnitOfPressure.KPA,
+        device_class=SensorDeviceClass.PRESSURE,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    SensorEntityDescription(
+        key="left_rear_tire_pressure_kpa",
+        name="Left rear tire pressure",
+        native_unit_of_measurement=UnitOfPressure.KPA,
+        device_class=SensorDeviceClass.PRESSURE,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    SensorEntityDescription(
+        key="right_rear_tire_pressure_kpa",
+        name="Right rear tire pressure",
+        native_unit_of_measurement=UnitOfPressure.KPA,
+        device_class=SensorDeviceClass.PRESSURE,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+)
+
+PORT_TEXT_DESCRIPTION = SensorEntityDescription(key="charge_state", name="Charge state")
+
+# key → 来源具名信号。门禁就靠这张表: 信号不在本轮响应里就不建实体。
+PORT_SOURCE_SIGNALS: dict[str, str] = {
+    "battery_percent": "soc",
+    "remaining_range_km": "liveRemainingRange",
+    "odometer_km": "totalMileage",
+    "interior_temp_c": "interiorTemp",
+    "precise_battery_percent": "preciseSoc",
+    "standard_range_km": "electricRangeStandard",
+    "speed_kmh": "speed",
+    "battery_voltage_v": "batteryVoltage",
+    "battery_current_a": "batteryCurrent",
+    "minimum_battery_temp_c": "minBatteryTemp",
+    "remaining_charge_time_min": "chargeRemainTime",
+    "climate_set_temp_left_c": "acSetting",
+    "left_front_tire_pressure_kpa": "leftFrontTirePressure",
+    "right_front_tire_pressure_kpa": "rightFrontTirePressure",
+    "left_rear_tire_pressure_kpa": "leftRearTirePressure",
+    "right_rear_tire_pressure_kpa": "rightRearTirePressure",
+    "charge_state": "chargeState",
+}
+
+
+def _port_supported_sensors(view: dict[str, Any],
+                            coordinator: LeapmotorCoordinator
+                            ) -> tuple[SensorEntityDescription, ...]:
+    """参照实现 supported_descriptions(): 只返回来源信号本轮存在的实体。
+
+    B05 例外: 它是参照实现里唯一"全量 profile"的车型, 首帧不全会导致休眠车
+    的实体被当成不支持而消失, 所以整个车型直接放行。
+    """
+    vehicle = view.get("vehicle") or {}
+    model = str(vehicle.get("car_type") or "").upper()
+    if model == "B05":
+        return PORT_SENSOR_DESCRIPTIONS + (PORT_TEXT_DESCRIPTION,)
+    names = view.get("cn_raw_signal_names") or ()
+    available = {name for name in names if isinstance(name, str)}
+    sources = dict(PORT_SOURCE_SIGNALS)
+    if "T03" in model:
+        sources["remaining_range_km"] = "expectedMileage"
+    return tuple(
+        description
+        for description in (*PORT_SENSOR_DESCRIPTIONS, PORT_TEXT_DESCRIPTION)
+        if sources.get(description.key) in available
+    )
+
+
+def _port_factory(coordinator: LeapmotorCoordinator):
+    def _make(description: SensorEntityDescription) -> SensorEntity:
+        if description.key == PORT_TEXT_DESCRIPTION.key:
+            return LeapmotorPortText(coordinator, description)
+        return LeapmotorPortSensor(coordinator, description)
+
+    return _make
+
+
+class LeapmotorPortSensor(LeapmotorPortEntity, SensorEntity):
+    """0.8.0b4 数值传感器: 取值经 cn_port.numeric_value 的区间钳制。"""
+
+    def __init__(self, coordinator: LeapmotorCoordinator,
+                 description: SensorEntityDescription) -> None:
+        super().__init__(coordinator, description)
+        self._attr_device_class = description.device_class
+        self._attr_native_unit_of_measurement = description.native_unit_of_measurement
+        self._attr_state_class = description.state_class
+
+    @property
+    def native_value(self) -> float | None:
+        return numeric_value(self.entity_description.key,
+                             self._status.get(self.entity_description.key))
+
+
+class LeapmotorPortText(LeapmotorPortEntity, SensorEntity):
+    """0.8.0b4 的 chargeState 文本实体(码表外的值含 5 → unknown, 保真)。"""
+
+    @property
+    def native_value(self) -> str | None:
+        value = self._status.get("charge_state")
+        return value if isinstance(value, str) and value in CHARGE_STATES.values() else None

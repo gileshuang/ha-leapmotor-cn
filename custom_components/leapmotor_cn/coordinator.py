@@ -36,6 +36,7 @@ from .api import (
     StateOverrides,
     Vehicle,
 )
+from .cn_port import build_cn_view
 from .const import (
 
     CHARGE_LIMIT_HOLD_SECONDS,    CONF_BATTERY_KWH,
@@ -952,6 +953,18 @@ class LeapmotorCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             "cycle_seconds": round(self.last_cycle_seconds, 1),
             "photo_upload_ms": self._photo_upload_ms_acc,
             "photo_pending": self._photo_pending,
+            # kerniger CN 0.8.0b4 移植实体的数据源(见 cn_port.build_cn_view)。
+            # 每轮只做一次字典组装, 不新增任何云端请求。
+            "cn_port": build_cn_view(
+                {
+                    "vin": self.vin,
+                    "car_type": self.vehicle.car_type if self.vehicle else "",
+                    "nickname": self.vehicle.nick_name if self.vehicle else "",
+                    "is_shared": bool(self.vehicle and self.vehicle.source == "shared"),
+                },
+                self.state.raw if self.state else {},
+                self.state.collect_time if self.state else 0,
+            ),
         }
 
     def _adapt_poll_interval(self) -> None:
